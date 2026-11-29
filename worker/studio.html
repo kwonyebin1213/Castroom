@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castroom</title>
+<style>
+:root{--ink:#121212;--muted:#616161;--line:#e9e9e9;--accent:#ff5709;--radius:8px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:15px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}img{display:block;width:100%;object-fit:cover}a{color:inherit;text-decoration:none}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.top{height:66px;display:flex;justify-content:space-between;align-items:center;padding:0 max(6vw,20px);background:#fff}.logo{font-size:23px;letter-spacing:-.05em;font-weight:900}.top nav{display:flex;gap:18px;align-items:center}.bare{background:none;border:none;padding:8px;color:inherit}.pill{padding:8px 17px;background:#161616;color:#fff;border:none;border-radius:30px}.hero{min-height:390px;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;isolation:isolate}.lineup{position:absolute;inset:0 0 auto;height:100%;display:grid;grid-template-columns:repeat(6,1fr);z-index:-2;background:#f0efed}.lineup img{height:540px;object-position:center 10%;object-fit:cover}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#ffffff39,#ffffffd9 44%,white 90%)}.hero h1{font-size:clamp(24px,4vw,52px);letter-spacing:-.08em;margin:15px 0}.hero em{font-style:normal;color:var(--accent)}.hero-search{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:auto;width:min(650px,88vw);background:white;border-radius:40px;box-shadow:0 8px 30px #0001;padding:7px 7px 7px 24px;color:#555;text-align:left}
+.wrap{max-width:1300px;padding:0 24px;margin:auto}.section{margin:54px 0 72px}.section h2{font-size:25px;letter-spacing:-.05em;margin:0 0 15px}.reel,.edits{display:grid;gap:12px}.reel{grid-template-columns:repeat(4,1fr)}.reel button,.edits button{padding:0;border:0;background:none;text-align:left}.reel img{aspect-ratio:2/3}.reel b,.edits b{display:block;margin-top:7px}.edits{grid-template-columns:1fr 1fr}.edits img{aspect-ratio:16/6;object-position:center 34%}.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:650}.faq p{color:var(--muted);margin-bottom:3px}.faq details[open] summary{color:var(--accent)}footer{background:#101010;color:#fff;padding:35px max(6vw,24px);display:flex;justify-content:space-between;align-items:center}footer small{color:#c8c8c8}
+#splash{position:fixed;inset:0;background:#080808;color:#fff;z-index:3;display:grid;place-items:center;font-size:36px;font-weight:850;letter-spacing:-.04em;animation:splash .42s .35s both;pointer-events:none}@keyframes splash{to{opacity:0;visibility:hidden}}
+.stage{min-height:100dvh;background:linear-gradient(#f5f5f5,#eaeaea);display:grid;place-items:center;padding:24px}.studio{width:min(1200px,100%);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,6vw,80px);align-items:center}.viewer{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;max-width:640px;width:100%;margin:auto}.viewer figure{margin:0;min-width:0;text-align:center}.viewer figcaption{font-size:13px;color:#505050;margin-top:8px}.viewer img{touch-action:pan-y;cursor:grab;user-select:none;height:min(72vh,800px);object-fit:contain}.viewer img:active{cursor:grabbing}.viewer img.mirrored{transform:scaleX(-1)}.round{border:1px solid #e9e9e9;border-radius:100%;background:#fff;width:40px;height:40px;color:#171717}.panel{background:white;padding:18px;width:min(510px,100%);margin:auto;box-shadow:0 12px 32px #00000008}.panel-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:8px;gap:8px}.panel-head h1{font-size:16px;margin:0;letter-spacing:-.03em}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:4px;padding:9px 18px;border:0;font-weight:700}.primary{background:var(--accent);color:white}.secondary{background:#f1f1f1;color:#222}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.actions .primary{min-width:min(180px,55%)}.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.choice{border:2px solid transparent;padding:0;background:#eee;overflow:hidden;border-radius:4px}.choice[aria-pressed="true"]{border-color:var(--accent)}.choice img{height:76px;object-fit:cover;object-position:50% 5%}.help{font-size:13px;color:var(--muted);min-height:18px;margin:9px 0}.drop{position:relative;display:grid;place-items:center;text-align:center;min-height:160px;background:#f6f6f6;border:1px dashed #ccc;padding:14px;cursor:pointer}.drop.drag,.drop:focus-within{border-color:var(--accent)}.drop img{max-width:180px;height:120px;object-fit:contain}.drop small{display:block;color:#555;overflow-wrap:anywhere}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.result-panel{max-width:460px}.result-image{position:relative;background:#eee}.result-image>img{height:min(65vh,690px);object-fit:cover;object-position:center}.result-image img.actual{object-fit:contain}.veil{position:absolute;inset:0;display:grid;place-items:center;background:#ffffff90}.spinner-card{text-align:center;background:white;border-radius:8px;padding:15px 24px;box-shadow:0 5px 20px #0001}.spinner{width:24px;height:24px;margin:0 auto 8px;border:3px solid #ffe5d8;border-top-color:var(--accent);border-radius:50%;animation:rotate .85s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}
+.signup{min-height:100dvh;display:grid;grid-template-columns:1fr 1fr}.signup>img{height:100dvh}.sign-body{display:grid;place-items:center;padding:24px}.sign-content{width:min(440px,100%);text-align:center}.sign-content h1{letter-spacing:-.06em}.sign-content input,.sign-content button:not(.bare){width:100%;margin:5px 0;padding:12px;border:1px solid #ddd;border-radius:4px}.sign-content .pill{border-radius:4px}.sign-content p{color:var(--muted)}
+@media(max-width:700px){.top{height:56px}.hero{min-height:300px}.lineup img{height:360px}.hero-search{padding-left:12px;font-size:12px}.section{margin:38px 0}.reel{grid-template-columns:repeat(2,1fr)}.edits{grid-template-columns:1fr}.studio{grid-template-columns:1fr;gap:12px}.viewer{max-width:350px}.viewer img{height:37vh}.stage{padding:14px}.choices img{height:62px}.signup{grid-template-columns:1fr}.signup>img{height:36vh}.sign-body{padding:26px 18px}}@media(prefers-reduced-motion:reduce){#splash{display:none}.spinner{animation:none}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true">Castroom</div>
+<main id="home">
+<header class="top"><a class="logo" href="#home">Castroom</a><nav><button class="bare" data-scroll="records">생성기록</button><button class="pill" data-route="signup">로그인</button></nav></header>
+<section class="hero"><div class="lineup" aria-hidden="true">
+<img src="/art/model01.webp" alt=""><img src="/art/model02.webp" alt=""><img src="/art/model03.webp" alt=""><img src="/art/model04.webp" alt=""><img src="/art/model05.webp" alt=""><img src="/art/extra.webp" alt="">
+</div><div><button class="hero-search bare" data-route="models"><span>어떤 상품의 착용컷을 만들고 싶으세요?</span><span class="pill">생성하기 →</span></button><h1>모델을 <em>캐스팅</em>하고, 이미지 생성</h1></div></section>
+<div class="wrap">
+<section class="section" id="records"><h2>생성기록</h2><div class="reel" id="gallery"></div></section>
+<section class="section"><h2>모델 선택부터 이미지 완성까지</h2><div class="edits"><button data-route="models"><img src="/art/editorial.webp" alt="검은 재킷을 착용한 모델"><b>브랜드에 맞는 모델 선택</b></button><button data-route="models"><img src="/art/detail.webp" alt="모델의 얼굴을 가까이 보여주는 예시"><b>상품 사진으로 착용컷 생성</b></button></div></section>
+<section class="section faq"><h2>FAQ</h2><details open><summary>캐스트룸은 어떤 서비스인가요?</summary><p>상품 사진을 올리고 AI 모델을 선택해 상품 착용 이미지를 만드는 서비스입니다.</p></details><details><summary>어떤 상품 사진을 올릴 수 있나요?</summary><p>8MB 이하의 JPG, PNG, WebP 이미지를 올릴 수 있습니다.</p></details><details><summary>생성된 이미지를 저장할 수 있나요?</summary><p>결과 화면에서 워터마크가 포함된 JPG를 다운로드할 수 있습니다.</p></details><details><summary>테스트에서 상품이 합성되나요?</summary><p>서버에 이미지 생성 API가 연결되면 실제 착용컷을 생성합니다. 샘플 모드에서는 예시 결과로 동작을 확인할 수 있습니다.</p></details></section>
+</div><footer><a class="logo" href="#home">Castroom</a><small>© Castroom</small></footer>
+</main>
+<main id="signup" class="signup" hidden><img src="/art/editorial.webp" alt="검은 재킷을 착용한 캐스트룸 모델"><div class="sign-body"><div class="sign-content"><button class="bare" data-route="home">← 홈</button><h1>Castroom</h1><p>상품 사진을 활용해 모델 착용컷을 만들어보세요.</p><form id="signup-form"><label class="sr" for="email">이메일</label><input id="email" type="email" placeholder="example@company.com" required><button class="pill">회원가입 화면 테스트</button></form><button id="google" class="secondary" type="button">Google로 시작하기</button><p id="signup-status" role="status"></p><button class="bare" data-route="models">테스트로 계속 →</button></div></div></main>
+<main id="workflow" class="stage" hidden><div id="studio" class="studio">
+<div class="viewer"><button class="round" id="prev" aria-label="이전 각도">←</button><figure><img id="model-preview" alt="" draggable="false"><figcaption id="model-angle" aria-live="polite"></figcaption></figure><button class="round" id="next" aria-label="다음 각도">→</button></div>
+<section id="models" class="panel"><header class="panel-head"><button class="bare" data-route="home">뒤로</button><h1>모델 선택</h1><button class="bare" data-route="home" aria-label="닫기">×</button></header><div id="choices" class="choices"></div><p id="model-name" class="help" aria-live="polite"></p><div class="actions"><button class="primary" data-route="upload">다음</button></div></section>
+<section id="upload" class="panel" hidden><header class="panel-head"><button class="bare" data-route="models">뒤로</button><h1>제품 이미지 업로드</h1><button class="bare" data-route="home" aria-label="닫기">×</button></header><form id="upload-form"><label id="drop" class="drop"><input class="sr" type="file" id="file" accept="image/jpeg,image/png,image/webp"><span><img id="product-preview" alt="선택한 상품 이미지" hidden><strong id="file-label">이미지 클릭 또는 드래그</strong><small>JPG, PNG, WebP · 최대 8MB</small></span></label><p id="upload-status" class="help" role="status"></p><div class="actions"><button class="primary" id="generate" disabled>이미지 생성하기</button></div></form></section>
+</div>
+<section id="result" class="panel result-panel" hidden><header class="panel-head"><button class="bare" data-route="upload">뒤로</button><h1>이미지 생성 및 저장</h1><button class="bare" data-route="home" aria-label="닫기">×</button></header><div class="result-image"><img id="result-image" src="/art/sample.webp" alt="착용컷 결과"><div class="veil" id="veil" hidden><div class="spinner-card" role="status"><div class="spinner" aria-hidden="true"></div>이미지 생성 중</div></div></div><p id="result-note" class="help" role="status"></p><div class="actions"><button class="secondary" data-route="upload">돌아가기</button><a class="primary" id="download" download="castroom.jpg" hidden>이미지 저장</a></div></section></main>
+<script>
+const byId = id => document.getElementById(id);
+const ids = ['01', '02', '03', '04', '05'];
+const sample = '/art/sample.webp';
+const angles = [
+  [1, '정면'], [2, '반측면'], [3, '측면'], [4, '반후면'],
+  [5, '후면'], [4, '반대쪽 반후면'], [3, '반대쪽 측면'], [2, '반대쪽 반측면']
+];
+let viewIndex = 0;
+const routes = ['home', 'signup', 'models', 'upload', 'loading', 'result'];
+let selected = 0, product, productUrl, resultUrl, resultIsSample = true, busy = false, generation = 0;
+let history = [];
+function showAngle(index) {
+  viewIndex = ((index % angles.length) + angles.length) % angles.length;
+  const id = ids[selected];
+  const [photo, label] = angles[viewIndex];
+  const preview = byId('model-preview');
+  preview.src = '/art/turn-' + id + '-' + photo + '.webp';
+  preview.classList.toggle('mirrored', viewIndex > 4);
+  preview.alt = '모델 ' + id + ' 전신 ' + label;
+  byId('model-angle').textContent = label + ' · ' + viewIndex * 45 + '°';
+}
+function choose(index) {
+  selected = index;
+  const id = ids[selected];
+  showAngle(0);
+  for (let angle = 2; angle <= 5; angle++) {
+    const image = new Image();
+    image.src = '/art/turn-' + id + '-' + angle + '.webp';
+  }
+  byId('model-name').textContent = '선택한 모델 ' + id;
+  Array.from(byId('choices').children).forEach((button, i) => button.setAttribute('aria-pressed', i === selected));
+}
+function route() {
+  const hash = location.hash.slice(1);
+  const screen = routes.includes(hash) ? hash : 'home';
+  if (screen !== 'loading' && busy) { busy = false; generation++; }
+  const activeStudio = screen === 'models' || screen === 'upload';
+  byId('home').hidden = screen !== 'home';
+  byId('signup').hidden = screen !== 'signup';
+  byId('workflow').hidden = ['home','signup'].includes(screen);
+  byId('studio').hidden = !activeStudio;
+  byId('models').hidden = screen !== 'models';
+  byId('upload').hidden = screen !== 'upload';
+  byId('result').hidden = activeStudio || byId('workflow').hidden;
+  byId('veil').hidden = screen !== 'loading';
+  byId('download').hidden = screen !== 'result' || !resultUrl;
+  byId('result-image').src = screen === 'loading' ? sample : resultUrl || sample;
+  byId('result-image').classList.toggle('actual', screen === 'result' && Boolean(resultUrl));
+  byId('result-note').textContent = screen === 'loading' ? '잠시만 기다려주세요.' : resultIsSample ? '샘플 이미지입니다. 업로드한 상품은 합성되지 않았습니다.' : '착용컷 생성이 완료되었습니다.';
+  window.scrollTo(0,0);
+}
+function go(screen) {
+  if (location.hash === '#' + screen) route();
+  else location.hash = screen;
+}
+function renderGallery() {
+  byId('gallery').replaceChildren();
+  const entries = history.length ? history : [{url:sample, demo:true},{url:sample,demo:true},{url:sample,demo:true},{url:sample,demo:true}];
+  for (const [index, entry] of entries.entries()) {
+    const button = document.createElement('button');
+    const image = document.createElement('img');
+    const caption = document.createElement('b');
+    image.src = entry.url;
+    image.alt = '착용컷 ' + (index + 1);
+    caption.textContent = entry.demo ? '착용컷 예시' : '모델 ' + entry.id + ' 착용컷';
+    button.append(image,caption);
+    button.onclick = async () => {
+      if (entry.demo) {
+        try { resultUrl = await markImage(await (await fetch(sample)).blob(), true); }
+        catch { resultUrl = ''; }
+      } else resultUrl = entry.url;
+      resultIsSample = entry.demo || entry.sample;
+      setDownload();
+      go('result');
+    };
+    byId('gallery').append(button);
+  }
+}
+function setDownload() {
+  byId('download').href = resultUrl || '#';
+  byId('download').download = resultIsSample ? 'castroom-sample.jpg' : 'castroom.jpg';
+}
+function setProduct(file) {
+  if (productUrl) URL.revokeObjectURL(productUrl);
+  product = undefined;
+  byId('product-preview').hidden = true;
+  byId('file-label').textContent = '이미지 클릭 또는 드래그';
+  byId('generate').disabled = true;
+  if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type) || !file.size || file.size > 8 * 1024 * 1024) {
+    byId('upload-status').textContent = '8MB 이하 JPG, PNG, WebP 파일을 선택해주세요.';
+    return;
+  }
+  product = file;
+  productUrl = URL.createObjectURL(file);
+  byId('product-preview').src = productUrl;
+  byId('product-preview').hidden = false;
+  byId('file-label').textContent = file.name;
+  byId('upload-status').textContent = '';
+  byId('generate').disabled = false;
+}
+async function markImage(blob, isSample) {
+  const bitmap = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(bitmap,0,0);
+  bitmap.close();
+  ctx.textAlign='right'; ctx.textBaseline='bottom'; ctx.fillStyle='#fff';
+  ctx.shadowColor='#000'; ctx.shadowBlur=5;
+  ctx.font='700 ' + Math.max(18,canvas.width*.034) + 'px system-ui';
+  ctx.fillText(isSample ? 'CASTROOM · SAMPLE' : 'CASTROOM', canvas.width-16, canvas.height-16);
+  return new Promise((resolve,reject) => canvas.toBlob(value => value ? resolve(URL.createObjectURL(value)) : reject(Error('이미지를 저장할 수 없습니다.')), 'image/jpeg', .95));
+}
+byId('upload-form').onsubmit = async event => {
+  event.preventDefault();
+  if (!product || busy) return;
+  const id = ids[selected], currentProduct = product, requestId = ++generation;
+  busy = true;
+  go('loading');
+  try {
+    const state = await fetch('/api/status');
+    if (!state.ok) throw Error('생성 서버 상태를 확인할 수 없습니다.');
+    const {ready} = await state.json();
+    const body = new FormData();
+    body.set('model', id); body.set('product', currentProduct); body.set('background','studio');
+    const response = ready ? await fetch('/api/generate',{method:'POST',body}) :
+      await Promise.all([fetch(sample),new Promise(resolve => setTimeout(resolve,700))]).then(([response]) => response);
+    if (!response.ok) throw Error((await response.json().catch(() => null))?.error || '이미지 생성에 실패했습니다.');
+    const url = await markImage(await response.blob(), !ready);
+    if (requestId !== generation) { URL.revokeObjectURL(url); return; }
+    busy = false;
+    resultIsSample = !ready;
+    resultUrl = url;
+    history = [{url,id,sample:!ready},...history].slice(0,4);
+    renderGallery();
+    setDownload();
+    go('result');
+  } catch (error) {
+    if (requestId !== generation) return;
+    busy = false;
+    byId('upload-status').textContent = error.message;
+    go('upload');
+  }
+};
+document.body.onclick = event => {
+  const button = event.target.closest('[data-route], [data-scroll]');
+  if (button?.dataset.route) go(button.dataset.route);
+  if (button?.dataset.scroll) byId(button.dataset.scroll).scrollIntoView({behavior:'smooth'});
+};
+for (const [i,id] of ids.entries()) {
+  const button = document.createElement('button');
+  const img = document.createElement('img');
+  button.className = 'choice';
+  button.setAttribute('aria-label','모델 ' + id);
+  img.src = '/art/turn-' + id + '-1.webp'; img.alt = '';
+  button.append(img);
+  button.onclick = () => choose(i);
+  byId('choices').append(button);
+}
+byId('prev').onclick = () => showAngle(viewIndex - 1);
+byId('next').onclick = () => showAngle(viewIndex + 1);
+const turnPreview = byId('model-preview');
+let drag = null;
+turnPreview.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  drag = { id: event.pointerId, x: event.clientX, angle: viewIndex };
+  turnPreview.setPointerCapture(event.pointerId);
+});
+turnPreview.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const step = Math.max(20, turnPreview.clientWidth / angles.length);
+  const index = drag.angle + Math.round((drag.x - event.clientX) / step);
+  if (((index % angles.length) + angles.length) % angles.length !== viewIndex) showAngle(index);
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  turnPreview.addEventListener(type, event => {
+    if (drag?.id === event.pointerId) drag = null;
+  });
+}
+
+byId('file').onchange = event => setProduct(event.target.files[0]);
+const drop = byId('drop');
+drop.ondragover = event => { event.preventDefault(); drop.classList.add('drag'); };
+drop.ondragleave = () => drop.classList.remove('drag');
+drop.ondrop = event => { event.preventDefault(); drop.classList.remove('drag'); setProduct(event.dataTransfer.files[0]); };
+const authNote = '테스트 사이트의 회원가입 화면입니다. 계정은 생성되지 않습니다.';
+byId('signup-form').onsubmit = event => { event.preventDefault(); byId('signup-status').textContent = authNote; };
+byId('google').onclick = () => { byId('signup-status').textContent = 'Google 로그인은 아직 연결되지 않았습니다. 테스트로 계속할 수 있습니다.'; };
+window.addEventListener('hashchange',route);
+choose(0); renderGallery(); route();
+</script>
+</body></html>
